@@ -91,6 +91,7 @@
     "build:autoUrls": "node webpackConfig/autoUrls.mjs && npm run build:missingPermissions",
     "package": "npm run package:webextension",
     "package:webextension": "node package/webextension.mjs",
+    "firefox:dev": "npm run build:webextension:firefox && web-ext build --source-dir dist/webextension --artifacts-dir dist --filename malsync-dev.xpi --overwrite-dest",
     "package:firefox": "node node_modules/web-ext/bin/web-ext sign -a dist -s dist/webextension --api-key $SIGN_KEY --api-secret $SIGN_SECRET --channel unlisted",
     "package:chrome": "CLIENT_ID=${CLIENT_ID} CLIENT_SECRET=${CLIENT_SECRET} EXTENSION_ID=${EXTENSION_ID} REFRESH_TOKEN=${REFRESH_TOKEN} node ./package/deployChrome.mjs",
     "dev:webextension:userscript": "npm run dev:webextension | npm run dev:userscript",

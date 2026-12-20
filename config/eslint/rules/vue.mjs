@@ -1,5 +1,6 @@
 export default /** @type {import('eslint').Linter.FlatConfig} */ ({
   rules: {
+    'vue/block-lang': ['error', { style: { lang: 'less' } }],
     'vue/no-useless-template-attributes': 'off',
     'vue/component-tags-order': 'off',
     'vue/no-v-for-template-key-on-child': 'off',

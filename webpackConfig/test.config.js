@@ -7,6 +7,8 @@ const { getKeys } = require('./utils/keys');
 module.exports = {
   entry: {
     testCode: path.join(__dirname, '..', 'test/index.ts'),
+    // Exercise the Vue style loaders, which TypeScript-only tests skip.
+    bookmarkSeason: path.resolve(__dirname, '../src/_minimal/components/bookmarks/bookmark-season.vue'),
     // Tooling for test/chibiDev/cli.js
     chibiDev: path.join(__dirname, '..', 'test/chibiDev/runtime.ts'),
     chibiDevProxy: path.join(__dirname, '..', 'src/pages-chibi/proxies/requestProxy.ts'),
