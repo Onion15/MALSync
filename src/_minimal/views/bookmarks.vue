@@ -148,6 +148,7 @@ import { bookmarkItem } from '../minimalClass';
 import { listElement } from '../../_provider/listAbstract';
 import MediaStatusDropdown from '../components/media/media-status-dropdown.vue';
 import FormDropdown from '../components/form/form-dropdown.vue';
+import { bookmarkEpisode } from '../utils/bookmarkProgress';
 import { bookmarkFormats } from '../utils/bookmarks';
 import ErrorBookmarks from '../components/error/error-bookmarks.vue';
 import Empty from '../components/empty.vue';
@@ -259,11 +260,12 @@ const formatItem = (item: listElement): bookmarkItem => {
       resItem.streamIcon = utils.favicon(resItem.streamUrl.split('/')[2]);
     }
   }
-  if (item.fn.progress?.isAiring() && item.fn.progress.progress()) {
-    resItem.progressText = item.fn.progress.progress()!.getAutoText();
-    resItem.progressEp = item.fn.progress.progress()!.getCurrentEpisode() || undefined;
-    resItem.progress = item.fn.progress;
-  }
+  const release = item.fn.progress;
+  const progress = release?.progress();
+  const airing = release?.isAiring() ?? false;
+  resItem.progressEp = bookmarkEpisode(item, airing, progress?.getCurrentEpisode() ?? null);
+  resItem.progressText = airing || resItem.progressEp ? progress?.getAutoText() : undefined;
+  resItem.progress = airing && progress && release ? release : undefined;
   return resItem;
 };
 
