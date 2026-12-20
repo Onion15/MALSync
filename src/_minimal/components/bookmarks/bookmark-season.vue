@@ -18,7 +18,7 @@ const season = computed(() =>
 );
 </script>
 
-<style scoped>
+<style lang="less" scoped>
 .season {
   position: absolute;
   top: 8px;
