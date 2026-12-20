@@ -27,6 +27,7 @@ export interface listElement {
   imageLarge?: string;
   imageBanner?: string;
   tags: string;
+  premiere?: { season: string; year: number } | null;
   airingState?: number | string;
   fn: {
     continueUrl: () => string;

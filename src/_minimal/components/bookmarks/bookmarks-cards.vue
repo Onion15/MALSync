@@ -42,10 +42,12 @@
         </Header>
       </div>
     </div>
+    <BookmarkSeason :item="item" />
   </div>
 </template>
 
 <script lang="ts" setup>
+import BookmarkSeason from './bookmark-season.vue';
 import { inject, nextTick, onBeforeUnmount, onMounted, PropType, ref, Ref, watch } from 'vue';
 import { bookmarkItem } from '../../minimalClass';
 import ImageFit from '../image-fit.vue';

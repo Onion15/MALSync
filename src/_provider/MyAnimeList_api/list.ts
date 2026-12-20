@@ -105,6 +105,7 @@ export class UserList extends ListAbstract {
       path: `users/@me/${this.listType}list?nsfw=true&limit=${this.limit}&offset=${this.offset}${curSt}${sorting}`,
       fields: [
         'list_status{tags,is_rewatching,is_rereading,start_date,finish_date,num_times_rewatched,num_times_reread}',
+        ...(this.listType === 'anime' ? ['start_season'] : []),
         'num_episodes',
         'num_chapters',
         'num_volumes',
@@ -139,6 +140,7 @@ export class UserList extends ListAbstract {
             score: el.list_status.score,
             watchedEp: el.list_status.num_episodes_watched,
             totalEp: el.node.num_episodes,
+            premiere: el.node.start_season,
             status: parseInt(helper.animeStatus[el.list_status.status]),
             startDate: helper.getRoundedDate(el.list_status.start_date),
             finishDate: helper.getRoundedDate(el.list_status.finish_date),

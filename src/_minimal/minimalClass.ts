@@ -1,6 +1,7 @@
 import { ref } from 'vue';
 import { createApp } from '../utils/Vue';
 import minimalApp from './minimalApp.vue';
+import type { listElement } from '../_provider/listAbstract';
 import { status } from '../_provider/definitions';
 import { router } from './router';
 import { ProgressRelease } from '../utils/progressRelease';
@@ -59,6 +60,7 @@ export type bookmarkItem = {
   totalEp: number;
   streamUrl?: string;
   streamIcon?: string;
+  premiere?: listElement['premiere'];
   progressEp?: number;
   progressText?: string;
   progress?: ProgressRelease;

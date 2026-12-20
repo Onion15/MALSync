@@ -14,10 +14,12 @@
         :progress-text="item.progressText"
       />
     </div>
+    <BookmarkSeason :item="item" />
   </div>
 </template>
 
 <script lang="ts" setup>
+import BookmarkSeason from './bookmark-season.vue';
 import { PropType } from 'vue';
 import { bookmarkItem } from '../../minimalClass';
 import ImageLazy from '../image-lazy.vue';

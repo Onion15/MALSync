@@ -24,6 +24,7 @@
         <MediaPillProgress :progress="item.progress" />
       </div>
       <div ref="text" class="bottomBox">
+        <BookmarkSeason class="cover-season" :item="item" />
         <div class="title">
           <TextCutoff>{{ item.title }}</TextCutoff>
         </div>
@@ -39,6 +40,7 @@
 </template>
 
 <script lang="ts" setup>
+import BookmarkSeason from './bookmark-season.vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, PropType, ref, Ref, watch } from 'vue';
 import { bookmarkItem } from '../../minimalClass';
 import MediaLink from '../media-link.vue';
@@ -157,6 +159,11 @@ const styleText = computed(() => `${textHeight.value}px`);
     align-items: flex-end;
     gap: 10px;
     padding: 10px;
+  }
+
+  .cover-season {
+    position: static;
+    margin-bottom: 5px;
   }
 
   .bottomBox {

@@ -138,6 +138,8 @@ export class UserList extends ListAbstract {
             id
             idMal
             episodes
+            season
+            seasonYear
             chapters
             volumes
             status
@@ -218,6 +220,7 @@ export class UserList extends ListAbstract {
           score: Math.round(el.score / 10),
           watchedEp: el.progress,
           totalEp: el.media.episodes,
+          premiere: { season: el.media.season, year: el.media.seasonYear },
           status: helper.translateList(el.status),
           startDate: helper.parseFuzzyDate(el.startedAt),
           finishDate: helper.parseFuzzyDate(el.completedAt),

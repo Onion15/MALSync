@@ -2,6 +2,7 @@
   <div class="book-element" :class="`state-${item.status}`">
     <div class="img">
       <ImageLazy :src="item.image" />
+      <BookmarkSeason class="list-season" :item="item" />
     </div>
     <div class="text-side" :class="{ hasTop: item.streamUrl || item.progressText }">
       <div v-if="item.streamUrl || item.progressText" class="top-text">
@@ -47,6 +48,7 @@
 </template>
 
 <script lang="ts" setup>
+import BookmarkSeason from './bookmark-season.vue';
 import { PropType } from 'vue';
 import { bookmarkItem } from '../../minimalClass';
 import ImageLazy from '../image-lazy.vue';
@@ -96,6 +98,14 @@ defineProps({
       right: 0;
       transform: translateY(-50%);
     }
+  }
+
+  .list-season {
+    top: 4px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    padding: 2px 4px;
   }
 
   .link {
